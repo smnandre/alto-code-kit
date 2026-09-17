@@ -1,35 +1,41 @@
 # Getting started
 
-Select a source region, then turn it into an annotated snippet:
+After [installation](installation.md), save this as `snippet.php` beside `vendor`
+and run `php snippet.php`. The input is included; no external source file is needed.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Alto\Code\Kit\CodeKit;
 use Alto\Code\Slicer\CodeSource;
 
-$slice = CodeSource::fromFile('src/Command/BuildCommand.php')
-    ->slice()
-    ->method('execute');
-
-$snippet = (new CodeKit())
-    ->snippet($slice)
-    ->dedent();
+$code = <<<'PHP'
+<?php
+$total = 42;
+return $total;
+PHP;
+$source = CodeSource::fromString($code, 'php', 'checkout.php');
+$snippet = (new CodeKit())->snippet($source->lines(2, 2));
+printf("%s:%d\n", $snippet->sourceName(), $snippet->startLine());
+echo $snippet->code(), "\n";
+foreach ($snippet->annotations() as $annotation) {
+    printf("%s => %s/%s\n", substr($snippet->code(), $annotation->offset, $annotation->length), $annotation->data['scope'], $annotation->data['tokenType']);
+}
 ```
 
-CodeKit parses the complete source before projecting the selected range. Context-sensitive syntax
-therefore remains correct when a slice starts inside a docblock, string, heredoc, or embedded
-language.
+Output:
 
-Use `annotate()` when a `CodeSnippet` already exists:
-
-```php
-$annotated = (new CodeKit())->annotate($snippet);
+```text
+checkout.php:2
+$total = 42;
+$total => variable/unknown
+= => operator/unknown
+42 => number/unknown
+; => punctuation/unknown
 ```
 
-Pass a language slug directly and use the same start and end line to return one line without
-adjacent context:
-
-```php
-$line = (new CodeKit())->snippet(
-    CodeSource::fromString($code, 'php')->lines(24, 24),
-);
-```
+The result retains the source name and original line number. Its annotations
+carry semantic scope and token type data; they do not render HTML.
+See [Source context](composition/index.md) for a slice that starts inside a comment.

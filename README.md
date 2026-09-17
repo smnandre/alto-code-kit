@@ -1,4 +1,4 @@
-# ALTO CodeKit
+# ALTO Code Kit
 
 Compose source slicing and semantic highlighting into immutable annotated code snippets.
 
@@ -26,10 +26,17 @@ $snippet = (new CodeKit())
 
 ## Installation
 
+This package currently uses development branches, not published stable Slicer or
+Snippet releases. See [Installation](docs/installation.md) before evaluating it.
+
 Install ALTO CodeKit with Composer:
 
 ```bash
-composer require alto/code-kit
+# See docs/installation.md for the current development dependencies.
+composer config repositories.alto-code-kit vcs https://github.com/altophp/code-kit
+composer config repositories.alto-code-slicer vcs https://github.com/altophp/code-slicer
+composer config repositories.alto-code-snippet vcs https://github.com/altophp/code-snippet
+composer require 'alto/code-kit:dev-main' 'alto/code-slicer:dev-main as 0.7.0' 'alto/code-snippet:dev-main as 0.7.0'
 ```
 
 CodeKit requires PHP 8.4 or later. It installs CodeSlicer, CodeHighlight, and CodeSnippet.

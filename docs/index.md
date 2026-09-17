@@ -1,10 +1,25 @@
-# CodeKit
+# Code Kit
 
-CodeKit composes source selection, semantic parsing, and immutable annotated snippets.
+Code Kit connects source selection, syntax analysis, and portable snippet data.
+It parses the complete source before extracting a slice, preserving the context
+needed to recognize comments, strings, and embedded languages.
+
+## Introduction
 
 - [Installation](installation.md)
-- [Getting started](getting-started.md)
+- [Getting started](getting-started.md): source input to annotated snippet data.
+
+## Composition
+
+- [Source context](composition/index.md): choose between a slice and standalone code.
+- [Existing snippets](composition/annotations.md): preserve metadata while adding syntax.
+
+## Reference
+
 - [Public API](public-api.md)
 
-The package is the integration boundary between CodeSlicer, CodeHighlight, and CodeSnippet. It does
-not define source selectors, syntax parsers, snippet values, or renderers.
+## Package
+
+- [Changelog](https://github.com/altophp/code-kit/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/altophp/code-kit/blob/main/CONTRIBUTING.md)
+- [Support](https://github.com/altophp/code-kit/blob/main/SUPPORT.md)

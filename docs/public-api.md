@@ -1,5 +1,7 @@
 # Public API
 
+Code Kit composes the source, parser, and snippet models through two operations.
+
 ## `CodeKit`
 
 `CodeKit` accepts an optional `CodeParser` in its constructor.
